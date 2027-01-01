@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+         .big-screen {
+    width: 90%;
+    height: 300px;
+    margin:auto;
+    
+}
+
+#mainVideo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-width: 100px;
+    border-color:white;
+    border-radius: 50px;
+    align-items: center;
+}
+
+.video-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.smallVideo {
+    width: 30%;
+    height: 230px;
+    border-radius: 40px;
+    box-shadow: 5px;
+    object-fit: cover;
+    cursor: pointer;
+}
+ .head{
+    background-color:white;
+    height:100%;
+    width:100%;
+ }
+   
+    </style>
+</head>
+<body>
+    <div class="head">
+    <div class="big-screen" id="bigScreen">
+    <video id="mainVideo" controls>
+        <source src="c:\Users\DELL\Downloads\Sheru Bhai ka Chai ka Dhabba bana Royal Hotel! ☕🏨.mp4" type="video/mp4">
+    </video>
+</div>
+
+<div class="video-container">
+
+    <video class="smallVideo" src="c:\Users\DELL\Downloads\Sheru Bhai ka Chai ka Dhabba bana Royal Hotel! ☕🏨.mp4"></video>
+
+    <video class="smallVideo" src="c:\Users\DELL\Downloads\Sheru Bhai ka Chai ka Dhabba bana Royal Hotel! ☕🏨.mp4"></video>
+
+    <video class="smallVideo" src="c:\Users\DELL\Downloads\Sheru Bhai ka Chai ka Dhabba bana Royal Hotel! ☕🏨.mp4"></video>
+
+</div>
+    </div>
+<script>
+    var mainVideo = document.getElementById("mainVideo");
+
+var smallVideos = document.querySelectorAll(".smallVideo");
+
+smallVideos.forEach(function(video) {
+
+    video.addEventListener("click", function() {
+
+        mainVideo.src = video.src;
+
+        mainVideo.load();
+
+        mainVideo.play();
+
+    });
+
+});
+  </script>
+</body>
+</html>
+
